@@ -2,9 +2,8 @@
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![ODCS v3.2.0](https://img.shields.io/badge/ODCS-v3.2.0-informational.svg)](https://bitol-io.github.io/open-data-contract-standard/v3.2.0/)
-[![Data Contract CLI 1.2.11](https://img.shields.io/badge/Data%20Contract%20CLI-1.2.11-informational.svg)](https://cli.datacontract.com/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
-[![Docs: tutorial](https://img.shields.io/badge/docs-tutorial-brightgreen.svg)](docs/tutorial.md)
+
 
 A worked example: turn the demographic data dictionary of the [MS core dataset](https://pmc.ncbi.nlm.nih.gov/articles/PMC10935622/) into a
 machine-checkable [Open Data Contract Standard](https://bitol-io.github.io/open-data-contract-standard/v3.2.0/)
