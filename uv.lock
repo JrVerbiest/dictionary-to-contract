@@ -340,7 +340,7 @@ wheels = [
 
 [[package]]
 name = "datacontract-cli"
-version = "1.2.11"
+version = "1.2.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "boto3" },
@@ -365,9 +365,9 @@ dependencies = [
     { name = "truststore" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/48/617d47b7d2bec73473efe1ed12e7d31731d7e294d4595fdb076cf79e1961/datacontract_cli-1.2.11.tar.gz", hash = "sha256:6ee8535f963ae78206eb0a991eec16df1d409f810feeb5cfb9a702194d3e23ab", size = 3727103, upload-time = "2026-11-17T21:58:28.309Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/28/b6/a8aa3f5c710734439b1d8ff34d25cfe33dc3745acbccec74a4bd798871ce/datacontract_cli-1.2.12.tar.gz", hash = "sha256:a7c3fed245938e9d61084b9c1dcd29673e4ebb54642afce9c74751a986b480b4", size = 3745249, upload-time = "2026-12-03T07:14:56.926Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/69/54/02344701459afa9b5be8503a2fe972ae26be4069a5eee4f38d5ccc229395/datacontract_cli-1.2.11-py3-none-any.whl", hash = "sha256:37a5a7fb14a159927be271f003ad57293ea2aa8c6f5f71019f02c2ae12198f2e", size = 3439486, upload-time = "2026-11-17T21:58:26.249Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/c6/22cbf40e998db74af113da0166c08bea224398b8bb3d0124bd308a75beea/datacontract_cli-1.2.12-py3-none-any.whl", hash = "sha256:3cf14960560f2536d429ded3bf8c631305b6cd12be522ec07a44d380c64eef93", size = 3449354, upload-time = "2026-12-03T07:14:54.949Z" },
 ]
 
 [package.optional-dependencies]
@@ -414,7 +414,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "datacontract-cli", extras = ["api", "excel"], specifier = ">=1.2.11" }]
+requires-dist = [{ name = "datacontract-cli", extras = ["api", "excel"], specifier = "==1.2.12" }]
 
 [[package]]
 name = "et-xmlfile"
