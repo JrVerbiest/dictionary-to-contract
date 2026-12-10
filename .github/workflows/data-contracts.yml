@@ -1,0 +1,19 @@
+name: Data contracts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Lint the contract
+        run: uv run datacontract lint contracts/ms-core-demographics.odcs.yaml

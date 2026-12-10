@@ -1,0 +1,184 @@
+version: "0.1.0"
+kind: "DataContract"
+apiVersion: "v3.2.0"
+id: "ms-core-demographics"
+name: "MS core dataset: demographic data"
+status: "draft"
+description:
+  purpose: "Demographic data of people with MS, one row per person, as defined in Table 1 of the MS core dataset (Parciak et al., 2024)."
+  limitations: "Values at the first visit only; values over time are not covered."
+  usage: "Research on real-world data in multiple sclerosis."
+domain: "multiple-sclerosis"
+schema:
+  - name: "demographic_data"
+    physicalType: "table"
+    description: "One row per person with MS, recorded at the first visit."
+    properties:
+      - name: "patient_id"
+        physicalType: "varchar"
+        description: "Pseudonymous identifier of the person."
+        businessName: "Patient identifier"
+        primaryKey: true
+        logicalType: "string"
+        required: true
+        unique: true
+        classification: "restricted"
+        examples:
+          - "P000123"
+      - name: "date_birth"
+        physicalType: "date"
+        description: "YYYY-MM-DD. If DD or MM is not allowed, 15 is used for DD or MM."
+        businessName: "Date of birth"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/184099003"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "date"
+        required: true
+        unique: false
+        classification: "restricted"
+        examples:
+          - "1985-03-15"
+      - name: "sex"
+        physicalType: "varchar"
+        description: "Biological sex."
+        businessName: "(Biological) sex"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/734000001"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: true
+        unique: false
+        classification: "restricted"
+        examples:
+          - "female"
+        enum:
+          - value: "female"
+          - value: "male"
+      - name: "residence"
+        physicalType: "varchar"
+        description: "residence_xx, where xx is the ISO 3166-1 alpha-2 country code."
+        businessName: "Country of residence"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/416647007"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - "residence_BE"
+      - name: "race_ethnicity"
+        physicalType: "varchar"
+        description: "Local value list; the core dataset gives no global values."
+        businessName: "Race/ethnicity"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/103579009"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+      - name: "education"
+        physicalType: "varchar"
+        description: "ISCED level, isced_0 to isced_8."
+        businessName: "Educational level"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/105421008"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - "isced_6"
+        enum:
+          - value: "isced_0"
+          - value: "isced_1"
+          - value: "isced_2"
+          - value: "isced_3"
+          - value: "isced_4"
+          - value: "isced_5"
+          - value: "isced_6"
+          - value: "isced_7"
+          - value: "isced_8"
+      - name: "employment"
+        physicalType: "varchar"
+        description: "Employment status."
+        businessName: "Employment status"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/224362002"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - "ft_employed"
+        enum:
+          - value: "employed"
+          - value: "ft_employed"
+          - value: "pt_employed"
+          - value: "student"
+          - value: "retired"
+          - value: "med_retired_ms"
+          - value: "med_retired_other"
+          - value: "unemployed"
+          - value: "parental_leave"
+          - value: "homemaker"
+      - name: "smoking"
+        physicalType: "varchar"
+        description: "Smoking status."
+        businessName: "Smoking status"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - "never_smoked"
+        enum:
+          - value: "never_smoked"
+          - value: "current_smoker"
+          - value: "former_smoker"
+          - value: "smoking_unknown"
+      - name: "smoking_count"
+        physicalType: "integer"
+        description: "Only if smoking is current_smoker."
+        businessName: "Number of cigarettes (daily)"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/230056004"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "integer"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - 10
+      - name: "ms_family"
+        physicalType: "varchar"
+        description: "Family history of multiple sclerosis."
+        businessName: "Family history of MS"
+        authoritativeDefinitions:
+          - url: "http://snomed.info/id/160337009"
+            type: "snomedCT"
+        primaryKey: false
+        logicalType: "string"
+        required: false
+        unique: false
+        classification: "restricted"
+        examples:
+          - "no"
+        enum:
+          - value: "yes"
+          - value: "no"
+          - value: "not_sure"
+customProperties:
+  - property: "owner"
+    value: "ms-core-team"
